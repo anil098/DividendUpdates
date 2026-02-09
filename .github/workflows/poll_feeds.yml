@@ -18,10 +18,26 @@ jobs:
           node-version: 20
           cache: "npm"
 
+      - name: Restore seen cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/seen.json
+          key: seen-cache-v1
+          restore-keys: |
+            seen-cache-v1
+
       - name: Install dependencies
         run: npm install
 
       - name: Run poller
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          MAX_PER_RUN: "5"
+          MAX_PER_FEED: "3"
         run: node scripts/poll_feeds.js
+
+      - name: Save seen cache
+        uses: actions/cache/save@v4
+        with:
+          path: data/seen.json
+          key: seen-cache-v1-${{ github.run_id }}
