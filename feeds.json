@@ -1,0 +1,14 @@
+[
+  {
+    "name": "NSE Corporate Actions",
+    "url": "https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml"
+  },
+  {
+    "name": "NSE Corporate Announcements",
+    "url": "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"
+  },
+  {
+    "name": "BSE Corporate Announcements",
+    "url": "https://www.bseindia.com/data/xml/announcements.xml"
+  }
+]
