@@ -8,14 +8,19 @@ import admin from "firebase-admin";
 const ROOT = process.cwd();
 const FEEDS_PATH = path.join(ROOT, "feeds.json");
 const SEEN_PATH = path.join(ROOT, "data", "seen.json");
-const SERVICE_ACCOUNT_PATH = process.env.FIREBASE_SERVICE_ACCOUNT;
+const SERVICE_ACCOUNT_INPUT = process.env.FIREBASE_SERVICE_ACCOUNT;
 
-if (!SERVICE_ACCOUNT_PATH) {
+if (!SERVICE_ACCOUNT_INPUT) {
   console.error("FIREBASE_SERVICE_ACCOUNT env var is required.");
   process.exit(1);
 }
 
-const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf8"));
+let serviceAccount;
+if (SERVICE_ACCOUNT_INPUT.trim().startsWith("{")) {
+  serviceAccount = JSON.parse(SERVICE_ACCOUNT_INPUT);
+} else {
+  serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_INPUT, "utf8"));
+}
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });

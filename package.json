@@ -1,6 +1,7 @@
 {
   "name": "dividend-updates",
   "private": true,
+  "type": "module",
   "scripts": {
     "poll:feeds": "node scripts/poll_feeds.js"
   },
